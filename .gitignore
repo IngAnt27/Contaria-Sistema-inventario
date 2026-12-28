@@ -1,0 +1,27 @@
+cat << 'EOF' > .gitignore
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# Variables de entorno y secretos
+.env
+.env.local
+.env.*.local
+
+# Java / Maven (Backend)
+backend/target/
+*.jar
+*.war
+*.log
+
+# Node / Vite (Frontend)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Docker / Datos locales
+docker/pgdata/
+EOF
