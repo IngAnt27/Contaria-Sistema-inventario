@@ -1,0 +1,64 @@
+import type { ReactNode } from 'react';
+import { LogOut, ShoppingCart, Store, User } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+
+interface LayoutProps {
+  children: ReactNode;
+}
+
+export function Layout({ children }: LayoutProps) {
+  const { usuario, sucursalActiva, setSucursalActiva, logout } = useAuth();
+
+  return (
+    <div className="app-shell">
+      <header className="topbar">
+        <div className="topbar-left">
+          <div className="topbar-brand">
+            <Store size={20} />
+            <span>Contaria POS</span>
+          </div>
+          <nav className="topbar-nav">
+            <span className="nav-pill active">
+              <ShoppingCart size={16} />
+              Punto de Venta
+            </span>
+          </nav>
+        </div>
+
+        <div className="topbar-right">
+          {usuario && usuario.sucursales.length > 0 && (
+            <select
+              className="branch-select"
+              value={sucursalActiva?.id ?? ''}
+              onChange={(e) => {
+                const found = usuario.sucursales.find(
+                  (s) => s.id === Number(e.target.value)
+                );
+                if (found) setSucursalActiva(found);
+              }}
+            >
+              {usuario.sucursales.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.nombre}
+                </option>
+              ))}
+            </select>
+          )}
+
+          <div className="user-chip">
+            <User size={15} />
+            <span>{usuario?.nombreCompleto || usuario?.username}</span>
+            <small>{usuario?.rol}</small>
+          </div>
+
+          <button type="button" className="btn-secondary btn-sm" onClick={logout}>
+            <LogOut size={15} />
+            Salir
+          </button>
+        </div>
+      </header>
+
+      <main className="main-content">{children}</main>
+    </div>
+  );
+}
