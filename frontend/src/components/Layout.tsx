@@ -1,12 +1,16 @@
 import type { ReactNode } from 'react';
-import { LogOut, ShoppingCart, Store, User } from 'lucide-react';
+import { Boxes, LogOut, ShoppingCart, Store, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
+export type AppView = 'pos' | 'inventory';
+
 interface LayoutProps {
+  activeView: AppView;
+  onChangeView: (view: AppView) => void;
   children: ReactNode;
 }
 
-export function Layout({ children }: LayoutProps) {
+export function Layout({ activeView, onChangeView, children }: LayoutProps) {
   const { usuario, sucursalActiva, setSucursalActiva, logout } = useAuth();
 
   return (
@@ -18,10 +22,22 @@ export function Layout({ children }: LayoutProps) {
             <span>Contaria POS</span>
           </div>
           <nav className="topbar-nav">
-            <span className="nav-pill active">
+            <button
+              type="button"
+              className={`nav-pill ${activeView === 'pos' ? 'active' : ''}`}
+              onClick={() => onChangeView('pos')}
+            >
               <ShoppingCart size={16} />
               Punto de Venta
-            </span>
+            </button>
+            <button
+              type="button"
+              className={`nav-pill ${activeView === 'inventory' ? 'active' : ''}`}
+              onClick={() => onChangeView('inventory')}
+            >
+              <Boxes size={16} />
+              Inventario &amp; Kardex
+            </button>
           </nav>
         </div>
 
