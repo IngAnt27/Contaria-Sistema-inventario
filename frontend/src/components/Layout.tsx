@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { Boxes, LogOut, ShoppingCart, Store, User } from 'lucide-react';
+import { Boxes, LogOut, ShoppingCart, Store, Truck, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-export type AppView = 'pos' | 'inventory';
+export type AppView = 'pos' | 'inventory' | 'purchases';
 
 interface LayoutProps {
   activeView: AppView;
@@ -12,6 +12,9 @@ interface LayoutProps {
 
 export function Layout({ activeView, onChangeView, children }: LayoutProps) {
   const { usuario, sucursalActiva, setSucursalActiva, logout } = useAuth();
+  const puedeVerCompras = ['ADMIN', 'SUPERVISOR', 'BODEGUERO'].includes(
+    usuario?.rol ?? ''
+  );
 
   return (
     <div className="app-shell">
@@ -38,6 +41,16 @@ export function Layout({ activeView, onChangeView, children }: LayoutProps) {
               <Boxes size={16} />
               Inventario &amp; Kardex
             </button>
+            {puedeVerCompras && (
+              <button
+                type="button"
+                className={`nav-pill ${activeView === 'purchases' ? 'active' : ''}`}
+                onClick={() => onChangeView('purchases')}
+              >
+                <Truck size={16} />
+                Compras
+              </button>
+            )}
           </nav>
         </div>
 
