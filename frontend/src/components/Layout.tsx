@@ -1,8 +1,17 @@
 import type { ReactNode } from 'react';
-import { Boxes, LogOut, ShoppingCart, Store, Tag, Truck, User } from 'lucide-react';
+import {
+  Boxes,
+  LogOut,
+  Receipt,
+  ShoppingCart,
+  Store,
+  Tag,
+  Truck,
+  User,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-export type AppView = 'pos' | 'inventory' | 'purchases' | 'catalog';
+export type AppView = 'pos' | 'sales' | 'inventory' | 'purchases' | 'catalog';
 
 interface LayoutProps {
   activeView: AppView;
@@ -32,6 +41,14 @@ export function Layout({ activeView, onChangeView, children }: LayoutProps) {
             >
               <ShoppingCart size={16} />
               Punto de Venta
+            </button>
+            <button
+              type="button"
+              className={`nav-pill ${activeView === 'sales' ? 'active' : ''}`}
+              onClick={() => onChangeView('sales')}
+            >
+              <Receipt size={16} />
+              Ventas
             </button>
             <button
               type="button"
