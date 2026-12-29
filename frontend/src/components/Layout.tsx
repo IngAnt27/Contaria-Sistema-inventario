@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { Boxes, LogOut, ShoppingCart, Store, Truck, User } from 'lucide-react';
+import { Boxes, LogOut, ShoppingCart, Store, Tag, Truck, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-export type AppView = 'pos' | 'inventory' | 'purchases';
+export type AppView = 'pos' | 'inventory' | 'purchases' | 'catalog';
 
 interface LayoutProps {
   activeView: AppView;
@@ -12,7 +12,7 @@ interface LayoutProps {
 
 export function Layout({ activeView, onChangeView, children }: LayoutProps) {
   const { usuario, sucursalActiva, setSucursalActiva, logout } = useAuth();
-  const puedeVerCompras = ['ADMIN', 'SUPERVISOR', 'BODEGUERO'].includes(
+  const puedeGestionar = ['ADMIN', 'SUPERVISOR', 'BODEGUERO'].includes(
     usuario?.rol ?? ''
   );
 
@@ -41,15 +41,25 @@ export function Layout({ activeView, onChangeView, children }: LayoutProps) {
               <Boxes size={16} />
               Inventario &amp; Kardex
             </button>
-            {puedeVerCompras && (
-              <button
-                type="button"
-                className={`nav-pill ${activeView === 'purchases' ? 'active' : ''}`}
-                onClick={() => onChangeView('purchases')}
-              >
-                <Truck size={16} />
-                Compras
-              </button>
+            {puedeGestionar && (
+              <>
+                <button
+                  type="button"
+                  className={`nav-pill ${activeView === 'purchases' ? 'active' : ''}`}
+                  onClick={() => onChangeView('purchases')}
+                >
+                  <Truck size={16} />
+                  Compras
+                </button>
+                <button
+                  type="button"
+                  className={`nav-pill ${activeView === 'catalog' ? 'active' : ''}`}
+                  onClick={() => onChangeView('catalog')}
+                >
+                  <Tag size={16} />
+                  Catálogo
+                </button>
+              </>
             )}
           </nav>
         </div>

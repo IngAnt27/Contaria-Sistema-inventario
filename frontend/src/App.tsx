@@ -5,6 +5,7 @@ import { LoginPage } from './pages/LoginPage';
 import { PosPage } from './pages/PosPage';
 import { InventoryPage } from './pages/InventoryPage';
 import { PurchasesPage } from './pages/PurchasesPage';
+import { CatalogPage } from './pages/CatalogPage';
 
 function AppRoutes() {
   const { token } = useAuth();
@@ -19,6 +20,7 @@ function AppRoutes() {
       {activeView === 'pos' && <PosPage />}
       {activeView === 'inventory' && <InventoryPage />}
       {activeView === 'purchases' && <PurchasesPage />}
+      {activeView === 'catalog' && <CatalogPage />}
     </Layout>
   );
 }
