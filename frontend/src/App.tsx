@@ -7,6 +7,8 @@ import { SalesPage } from './pages/SalesPage';
 import { InventoryPage } from './pages/InventoryPage';
 import { PurchasesPage } from './pages/PurchasesPage';
 import { CatalogPage } from './pages/CatalogPage';
+import { ClientsPage } from './pages/ClientsPage';
+import { SettingsPage } from './pages/SettingsPage';
 
 function AppRoutes() {
   const { token } = useAuth();
@@ -21,8 +23,10 @@ function AppRoutes() {
       {activeView === 'pos' && <PosPage />}
       {activeView === 'sales' && <SalesPage />}
       {activeView === 'inventory' && <InventoryPage />}
+      {activeView === 'clients' && <ClientsPage />}
       {activeView === 'purchases' && <PurchasesPage />}
       {activeView === 'catalog' && <CatalogPage />}
+      {activeView === 'settings' && <SettingsPage />}
     </Layout>
   );
 }

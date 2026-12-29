@@ -3,15 +3,24 @@ import {
   Boxes,
   LogOut,
   Receipt,
+  Settings,
   ShoppingCart,
   Store,
   Tag,
   Truck,
   User,
+  Users,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-export type AppView = 'pos' | 'sales' | 'inventory' | 'purchases' | 'catalog';
+export type AppView =
+  | 'pos'
+  | 'sales'
+  | 'inventory'
+  | 'purchases'
+  | 'catalog'
+  | 'clients'
+  | 'settings';
 
 interface LayoutProps {
   activeView: AppView;
@@ -24,6 +33,7 @@ export function Layout({ activeView, onChangeView, children }: LayoutProps) {
   const puedeGestionar = ['ADMIN', 'SUPERVISOR', 'BODEGUERO'].includes(
     usuario?.rol ?? ''
   );
+  const esAdmin = usuario?.rol === 'ADMIN';
 
   return (
     <div className="app-shell">
@@ -58,6 +68,14 @@ export function Layout({ activeView, onChangeView, children }: LayoutProps) {
               <Boxes size={16} />
               Inventario &amp; Kardex
             </button>
+            <button
+              type="button"
+              className={`nav-pill ${activeView === 'clients' ? 'active' : ''}`}
+              onClick={() => onChangeView('clients')}
+            >
+              <Users size={16} />
+              Clientes
+            </button>
             {puedeGestionar && (
               <>
                 <button
@@ -77,6 +95,16 @@ export function Layout({ activeView, onChangeView, children }: LayoutProps) {
                   Catálogo
                 </button>
               </>
+            )}
+            {esAdmin && (
+              <button
+                type="button"
+                className={`nav-pill ${activeView === 'settings' ? 'active' : ''}`}
+                onClick={() => onChangeView('settings')}
+              >
+                <Settings size={16} />
+                Configuración
+              </button>
             )}
           </nav>
         </div>
