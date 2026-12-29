@@ -1,54 +1,18 @@
 import { useEffect, useState } from 'react';
 import {
-  Ban,
   Eye,
-  Printer,
   Receipt,
   RefreshCw,
   Search,
 } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import { TicketModal, type VentaTicketData } from '../components/TicketModal';
 
-interface VentaDetalle {
-  id: number;
-  productoId: number;
-  sku: string;
-  productoNombre: string;
-  presentacionId: number;
-  presentacionNombre: string;
-  cantidadPresentacion: number;
-  cantidadBase: number;
-  precioUnitario: number;
-  descuento: number;
-  subtotal: number;
-}
-
-interface VentaPago {
-  id: number;
-  metodo: string;
-  monto: number;
-  referencia: string | null;
-}
-
-interface Venta {
-  id: number;
-  numeroComprobante: string;
+interface Venta extends VentaTicketData {
   sucursalId: number;
   turnoCajaId: number;
   clienteId: number;
-  clienteNit: string;
-  clienteNombre: string;
-  usuario: string;
-  fechaVenta: string;
-  subtotalGravado: number;
-  impuesto: number;
-  descuentoTotal: number;
-  total: number;
-  vuelto: number;
-  estado: string;
-  detalles: VentaDetalle[];
-  pagos: VentaPago[];
 }
 
 export function SalesPage() {
@@ -256,124 +220,15 @@ export function SalesPage() {
         </div>
       </div>
 
-      {/* Modal Detalle / Ticket de Venta */}
+      {/* Modal Ticket Térmico */}
       {ventaActiva && (
-        <div className="modal-backdrop">
-          <div className="modal-card modal-wide" style={{ maxHeight: '90vh', overflowY: 'auto' }}>
-            <div
-              className="toolbar"
-              style={{ justifyContent: 'space-between', marginBottom: '0.75rem' }}
-            >
-              <div>
-                <h3>Comprobante {ventaActiva.numeroComprobante}</h3>
-                <p className="muted-text">
-                  {new Date(ventaActiva.fechaVenta).toLocaleString('es-GT')} · Cajero:{' '}
-                  <strong>{ventaActiva.usuario}</strong> · Estado:{' '}
-                  <strong>{ventaActiva.estado}</strong>
-                </p>
-              </div>
-              {puedeAnular && ventaActiva.estado === 'COMPLETADA' && (
-                <button
-                  type="button"
-                  className="btn-danger btn-sm"
-                  onClick={() => handleAnular(ventaActiva.id)}
-                  disabled={anulando}
-                >
-                  <Ban size={15} />
-                  {anulando ? 'Anulando...' : 'Anular Venta'}
-                </button>
-              )}
-            </div>
-
-            <div className="ticket-meta">
-              <strong>Cliente:</strong> {ventaActiva.clienteNombre} (NIT:{' '}
-              {ventaActiva.clienteNit})
-            </div>
-
-            <div className="table-wrap" style={{ marginBottom: '1rem' }}>
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>SKU</th>
-                    <th>Producto</th>
-                    <th>Presentación</th>
-                    <th className="num">Cant.</th>
-                    <th className="num">Precio Unit.</th>
-                    <th className="num">Subtotal</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {ventaActiva.detalles.map((d) => (
-                    <tr key={d.id}>
-                      <td>
-                        <code>{d.sku}</code>
-                      </td>
-                      <td>{d.productoNombre}</td>
-                      <td className="muted-text">{d.presentacionNombre}</td>
-                      <td className="num">{Number(d.cantidadPresentacion).toFixed(2)}</td>
-                      <td className="num">Q{Number(d.precioUnitario).toFixed(2)}</td>
-                      <td className="num">
-                        <strong>Q{Number(d.subtotal).toFixed(2)}</strong>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="row-2">
-              <div className="totals-box">
-                <strong style={{ fontSize: '0.9rem', marginBottom: '0.25rem' }}>
-                  Pagos registrados
-                </strong>
-                {ventaActiva.pagos.map((p) => (
-                  <div key={p.id} className="ticket-line">
-                    <span>
-                      {p.metodo} {p.referencia ? `(${p.referencia})` : ''}
-                    </span>
-                    <span>Q{Number(p.monto).toFixed(2)}</span>
-                  </div>
-                ))}
-                <div className="ticket-line muted-text">
-                  <span>Vuelto entregado</span>
-                  <span>Q{Number(ventaActiva.vuelto).toFixed(2)}</span>
-                </div>
-              </div>
-
-              <div className="totals-box">
-                <div className="ticket-line muted-text">
-                  <span>Subtotal gravado</span>
-                  <span>Q{Number(ventaActiva.subtotalGravado).toFixed(2)}</span>
-                </div>
-                <div className="ticket-line muted-text">
-                  <span>IVA incluido</span>
-                  <span>Q{Number(ventaActiva.impuesto).toFixed(2)}</span>
-                </div>
-                <div className="total-line">
-                  <span>TOTAL</span>
-                  <strong>Q{Number(ventaActiva.total).toFixed(2)}</strong>
-                </div>
-              </div>
-            </div>
-
-            <div className="modal-actions">
-              <button
-                type="button"
-                className="btn-secondary"
-                onClick={() => window.print()}
-              >
-                <Printer size={16} /> Imprimir
-              </button>
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={() => setVentaActiva(null)}
-              >
-                Cerrar
-              </button>
-            </div>
-          </div>
-        </div>
+        <TicketModal
+          venta={ventaActiva}
+          onClose={() => setVentaActiva(null)}
+          puedeAnular={puedeAnular}
+          anulando={anulando}
+          onAnular={handleAnular}
+        />
       )}
     </div>
   );
