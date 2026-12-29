@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import {
   BarChart3,
   Boxes,
+  Building2,
   LogOut,
   Receipt,
   Settings,
@@ -10,6 +11,7 @@ import {
   Tag,
   Truck,
   User,
+  UserCog,
   Users,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -22,6 +24,8 @@ export type AppView =
   | 'purchases'
   | 'catalog'
   | 'clients'
+  | 'suppliers'
+  | 'users'
   | 'settings';
 
 interface LayoutProps {
@@ -101,6 +105,14 @@ export function Layout({ activeView, onChangeView, children }: LayoutProps) {
                 </button>
                 <button
                   type="button"
+                  className={`nav-pill ${activeView === 'suppliers' ? 'active' : ''}`}
+                  onClick={() => onChangeView('suppliers')}
+                >
+                  <Building2 size={16} />
+                  Proveedores
+                </button>
+                <button
+                  type="button"
                   className={`nav-pill ${activeView === 'catalog' ? 'active' : ''}`}
                   onClick={() => onChangeView('catalog')}
                 >
@@ -110,14 +122,24 @@ export function Layout({ activeView, onChangeView, children }: LayoutProps) {
               </>
             )}
             {esAdmin && (
-              <button
-                type="button"
-                className={`nav-pill ${activeView === 'settings' ? 'active' : ''}`}
-                onClick={() => onChangeView('settings')}
-              >
-                <Settings size={16} />
-                Configuración
-              </button>
+              <>
+                <button
+                  type="button"
+                  className={`nav-pill ${activeView === 'users' ? 'active' : ''}`}
+                  onClick={() => onChangeView('users')}
+                >
+                  <UserCog size={16} />
+                  Usuarios
+                </button>
+                <button
+                  type="button"
+                  className={`nav-pill ${activeView === 'settings' ? 'active' : ''}`}
+                  onClick={() => onChangeView('settings')}
+                >
+                  <Settings size={16} />
+                  Configuración
+                </button>
+              </>
             )}
           </nav>
         </div>

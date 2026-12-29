@@ -9,6 +9,8 @@ import { InventoryPage } from './pages/InventoryPage';
 import { PurchasesPage } from './pages/PurchasesPage';
 import { CatalogPage } from './pages/CatalogPage';
 import { ClientsPage } from './pages/ClientsPage';
+import { SuppliersPage } from './pages/SuppliersPage';
+import { UsersPage } from './pages/UsersPage';
 import { SettingsPage } from './pages/SettingsPage';
 
 function AppRoutes() {
@@ -27,7 +29,9 @@ function AppRoutes() {
       {activeView === 'inventory' && <InventoryPage />}
       {activeView === 'clients' && <ClientsPage />}
       {activeView === 'purchases' && <PurchasesPage />}
+      {activeView === 'suppliers' && <SuppliersPage />}
       {activeView === 'catalog' && <CatalogPage />}
+      {activeView === 'users' && <UsersPage />}
       {activeView === 'settings' && <SettingsPage />}
     </Layout>
   );
