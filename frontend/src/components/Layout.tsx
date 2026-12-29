@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import {
+  BarChart3,
   Boxes,
   LogOut,
   Receipt,
@@ -14,6 +15,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 
 export type AppView =
+  | 'dashboard'
   | 'pos'
   | 'sales'
   | 'inventory'
@@ -33,6 +35,7 @@ export function Layout({ activeView, onChangeView, children }: LayoutProps) {
   const puedeGestionar = ['ADMIN', 'SUPERVISOR', 'BODEGUERO'].includes(
     usuario?.rol ?? ''
   );
+  const puedeVerReportes = ['ADMIN', 'SUPERVISOR'].includes(usuario?.rol ?? '');
   const esAdmin = usuario?.rol === 'ADMIN';
 
   return (
@@ -44,6 +47,16 @@ export function Layout({ activeView, onChangeView, children }: LayoutProps) {
             <span>Contaria POS</span>
           </div>
           <nav className="topbar-nav">
+            {puedeVerReportes && (
+              <button
+                type="button"
+                className={`nav-pill ${activeView === 'dashboard' ? 'active' : ''}`}
+                onClick={() => onChangeView('dashboard')}
+              >
+                <BarChart3 size={16} />
+                Dashboard
+              </button>
+            )}
             <button
               type="button"
               className={`nav-pill ${activeView === 'pos' ? 'active' : ''}`}

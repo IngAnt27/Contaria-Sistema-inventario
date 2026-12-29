@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Layout, type AppView } from './components/Layout';
 import { LoginPage } from './pages/LoginPage';
+import { DashboardPage } from './pages/DashboardPage';
 import { PosPage } from './pages/PosPage';
 import { SalesPage } from './pages/SalesPage';
 import { InventoryPage } from './pages/InventoryPage';
@@ -20,6 +21,7 @@ function AppRoutes() {
 
   return (
     <Layout activeView={activeView} onChangeView={setActiveView}>
+      {activeView === 'dashboard' && <DashboardPage />}
       {activeView === 'pos' && <PosPage />}
       {activeView === 'sales' && <SalesPage />}
       {activeView === 'inventory' && <InventoryPage />}
