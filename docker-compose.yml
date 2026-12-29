@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: contaria-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-contaria_pos}
+      POSTGRES_USER: ${POSTGRES_USER:-contaria}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ContariaProd2026!}
+      TZ: America/Guatemala
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-contaria} -d ${POSTGRES_DB:-contaria_pos}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: contaria-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-contaria_pos}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-contaria}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-ContariaProd2026!}
+      JWT_SECRET: ${JWT_SECRET:-ContariaSuperSecretKeyParaProduccionMinimo32Caracteres2026!}
+      TZ: America/Guatemala
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: contaria-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${APP_PORT:-8081}:80"
+
+volumes:
+  pgdata:
